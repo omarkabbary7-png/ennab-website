@@ -1656,8 +1656,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;position:relative;ma
       </div>
 
       <div class="sp-form" id="studioForm">
-        <form id="spForm" name="studio-requests" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-          <input type="hidden" name="form-name" value="studio-requests"><input type="hidden" name="area_m2" id="s-area"><p hidden><label>Leave empty <input name="bot-field"></label></p>
+        <form id="spForm" novalidate>
+          <input type="hidden" name="area_m2" id="s-area">
           <fieldset>
             <legend><span>1</span>About you</legend>
             <div class="grid2">
@@ -2561,14 +2561,16 @@ function showToast(msg){
   const t = $("toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
 }
-// Saving: requests go to Netlify Forms (Netlify dashboard > Forms, with email notifications).
-const assetsP = Promise.resolve(null); // in-page file uploads are off on this host; visitors share a link instead
-async function saveRequest(formName, data){
-  const body = new URLSearchParams({"form-name": formName});
-  Object.entries(data).forEach(([k, v]) => body.append(k, [].concat(v).join(", ")));
-  const r = await fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body});
-  if (!r.ok) throw new Error("send failed " + r.status);
-  return Date.now().toString(36);
+// Sending: a request opens WhatsApp to the company number with every answer written out; the visitor taps send.
+const assetsP = Promise.resolve(null); // no in-page uploads on this host; visitors share a link instead
+const LABELS = {name:"Name", company:"Company", phone:"Phone", email:"Email", location:"Location", types:"Content", scope:"Scope", budget:"Budget", timeline:"Timeline", length_m:"Length (m)", width_m:"Width (m)", ceiling_m:"Ceiling (m)", area_m2:"Area (m²)", floor:"Floor", condition:"Condition", ownership:"Ownership", windows:"Windows", ac:"AC", noise:"Noise", power:"Power", people:"People", cameras:"Cameras", extra_rooms:"Extra rooms", media_link:"Photos / video link", description:"Description", notes:"Notes", ref:"Reference"};
+function saveRequest(formName, data){
+  const ref = (formName === "studio-requests" ? "ST-" : "IN-") + Date.now().toString(36).slice(-6).toUpperCase();
+  const head = formName === "studio-requests" ? "Hi Ennab! New studio build request" : "Hi Ennab! New project inquiry";
+  const lines = Object.entries({...data, ref}).map(([k, v]) => `${LABELS[k] || k}: ${[].concat(v).join(", ")}`);
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(head + "\n\n" + lines.join("\n"))}`;
+  if (!window.open(url, "_blank")) location.href = url;
+  return ref;
 }
 function formData(form){
   const out = {};
@@ -2591,7 +2593,7 @@ $("contactForm")?.addEventListener("submit", async e => {
   e.preventDefault();
   const form = e.target, data = formData(form);
   if (!data.name || !data.email) { showToast("Add your name and email first ✦"); return; }
-  try { await saveRequest("inquiries", data); form.reset(); showToast("Thanks! Your idea is brewing ✦"); }
+  try { saveRequest("inquiries", data); form.reset(); showToast("WhatsApp is open with your message. Hit send ✦"); }
   catch(err){ const ok = await copyText(summary(data)); showToast(ok ? "Couldn't send from here. Your message is copied, paste it to us on WhatsApp ✦" : "Couldn't send from here. Please message us directly ✦"); }
 });
 
@@ -2642,12 +2644,12 @@ $("spForm").addEventListener("submit", async e => {
   const data = formData(form);
   ["types","scope"].forEach(k => { if (data[k]) data[k] = [].concat(data[k]); });
   const l = +$("s-len").value, w = +$("s-wid").value; if (l && w) data.area_m2 = +(l*w).toFixed(1);
-  delete data["form-name"]; delete data["bot-field"];
   if (uploaded.length) data.files = uploaded.map(u => ({id: u.id, name: u.name, type: u.type}));
   btn.disabled = true; btn.style.opacity = .6;
   try {
-    const id = await saveRequest("studio-requests", data);
-    $("spRef").textContent = "ST-" + (id || Date.now().toString(36)).slice(-6).toUpperCase();
+    const ref = saveRequest("studio-requests", data);
+    $("spDoneTitle").textContent = "One last tap!";
+    $("spDoneMsg").innerHTML = `We opened WhatsApp with your full request, reference <code>${ref}</code>. Hit send there and our set designer will call you within two working days.`;
   } catch(ex){
     $("spDoneTitle").textContent = "Almost there!";
     const ok = await copyText(summary(data));

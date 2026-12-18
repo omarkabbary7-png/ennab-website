@@ -2,6 +2,6 @@
 
 Static site: `index.html` + `assets/`. No build step.
 
-Hosting: Netlify, connected to this repo (publish directory = repo root). Every push to `main` deploys.
+Hosting: GitHub Pages (Settings > Pages > Deploy from branch `main`, folder `/`). Every push to `main` deploys. Domain DNS is at GoDaddy.
 
-Forms: the studio request form uses Netlify Forms (name `studio-requests`). Submissions show in Netlify > Forms; turn on email notifications there.
+Forms: the contact and studio request forms open WhatsApp to the company number (`WA_NUMBER` in index.html) with the answers written out; the visitor taps send.
