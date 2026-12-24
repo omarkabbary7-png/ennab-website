@@ -1864,6 +1864,8 @@ const socialWorks = [
 ];
 // AI creations: add more objects here and the gallery shows thumbnails automatically.
 const aiWorks = [
+  // Bokra Holding: full details (story, credits) to come from the team.
+  {src:"assets/ai/bokra-holding.jpg", yt:"wiwMCvDoGR0", title:"Bokra Holding", caption:"An AI-made series, straight from our AI kitchen."},
   {src:"assets/ai/october-victory.webp", title:"6th of October", caption:"Our character, re-brewed in 3D for October Victory."},
   {src:"assets/ai/camera.webp", title:"Lights, camera, Ennab", caption:"A key visual for the crew behind every frame."},
   {src:"assets/ai/builder.webp", title:"Building the brand", caption:"The Ennab fruit, modelled and lit like a product shot."},
@@ -1968,7 +1970,7 @@ const tileVideo = (p, rank) => `<button class="tile" data-yt="${p.yt}" aria-labe
     : `<span class="cap"><span class="ttl">${p.title}</span><span class="more"><i>${playSvg}</i><span>${p.views ? `<b>${p.views}</b> · ` : ""}${p.client}</span></span></span></button>`);
 const tileAi = (w, i) => `<button class="tile ai" data-ai="${i}" aria-label="${w.title}, made with AI"><img loading="lazy" src="${w.src}" alt="" style="object-position:center 30%"><img class="badge" src="assets/ennab-icon-3d.png" alt=""><span class="vw">AI</span><span class="cap"><span class="ttl">${w.title}</span><span class="more"><i>${playSvg}</i><span>${w.caption}</span></span></span></button>`;
 const vidSlide = p => ({img:`assets/thumbs/${p.yt}.jpg`, eyebrow:`${p.client}${p.views ? ` · ${p.views} views` : ""}`, title:p.title, desc:p.overview, cta:"Watch", open:() => openModal(p)});
-const aiSlide = (w,i) => ({img:w.src, pos:"center 30%", eyebrow:"Ennab AI Lab", title:w.title, desc:w.caption, ai:true, cta:"", open:() => {}});
+const aiSlide = (w,i) => ({img:w.src, pos:"center 30%", eyebrow:"Ennab AI Lab", title:w.title, desc:w.caption, ai:true, cta:w.yt ? "Watch" : "", open:() => { if (w.yt) window.open(`https://youtu.be/${w.yt}`, "_blank", "noopener"); }});
 const ROWS = [
   {title:"Ennab Top 5", rank:true, items:TOP5.map((p,i) => tileVideo(p, i+1))},
   ...CATS.filter(c => c.key !== "all" && c.key !== "ai").map(c => ({title:c.label, reel:c.key === "films", wall:c.key === "ads", slides:projects.filter(p => p.cats.includes(c.key)).map(vidSlide)})),
