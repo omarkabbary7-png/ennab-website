@@ -1597,7 +1597,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;position:relative;ma
     </div>
     <div class="contact-side">
     <figure class="wa-guy reveal d2">
-      <img src="assets/character/ennab-phone-links.webp" alt="Enooba holding up a phone with Ennab's WhatsApp, Facebook, Instagram, TikTok and LinkedIn" width="1080" height="1350">
+      <img src="assets/character/ennab-phone-links.png" alt="Enooba holding up a phone with Ennab's WhatsApp, Facebook, Instagram and TikTok" width="900" height="1125">
       <nav class="lk-hots" id="lkHots" aria-label="Reach Ennab"></nav>
       <!--
       <div class="wa-screen">
@@ -2590,10 +2590,9 @@ const WA_NUMBER = "201006690092";
 // The buttons drawn on Enooba's phone: each gets a tap area over it. Paste a page link to switch one on; empty ones stay plain picture.
 { const LINKS = [
     ["WhatsApp",  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hi Ennab! I'd like to talk about a project.")}`, 35.6, 36.4],
-    ["Facebook",  "", 37.0, 40.4],
+    ["Facebook",  "https://www.facebook.com/share/1YdXa17N8g/", 37.0, 40.4],
     ["Instagram", "https://www.instagram.com/ennabagency/", 38.4, 44.1],
-    ["TikTok",    "", 39.4, 47.8],
-    ["LinkedIn",  "", 40.6, 51.3]
+    ["TikTok",    "https://www.tiktok.com/@ennab.production", 39.4, 47.8]
   ];
   const nav = $("lkHots");
   if (nav) nav.innerHTML = LINKS.filter(l => l[1]).map(([name, href, x, y]) => `<a class="lk-hot" href="${href}" target="_blank" rel="noopener" aria-label="Ennab on ${name}" style="left:${x}%;top:${y}%"></a>`).join(""); }
