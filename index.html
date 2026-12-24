@@ -562,6 +562,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .contact-card .btn{width:100%;justify-content:center;margin-top:6px}
 .wa-guy{position:relative;margin:-24px 0 0;max-width:500px;justify-self:center;width:100%;--u:2px}
 .wa-guy>img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.lk-hot{position:absolute;width:24.6%;height:3.6%;transform:translate(-50%,-50%) rotate(-10deg);border-radius:10px;transition:box-shadow .25s,background .25s}
+.lk-hot:hover,.lk-hot:focus-visible{background:rgba(198,228,99,.14);box-shadow:0 0 0 2px var(--lime),0 0 26px rgba(198,228,99,.5);outline:none}
 .wa-screen{position:absolute;left:12.2%;top:5.6%;width:34%;height:62%;transform-origin:0 0;transform:matrix(1,-.047,.25,1,0,0);text-align:center;border-radius:12% / 6%;overflow:hidden}
 .wa-top{position:absolute;left:6%;right:6%;top:12%;font-family:var(--display);font-weight:700;color:var(--cream);font-size:calc(var(--u)*8.6);line-height:1.1}
 .wa-top small{display:block;font-family:var(--body);font-weight:500;font-size:.62em;color:#7fdc9a;margin-top:.35em}
@@ -1595,7 +1597,9 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;position:relative;ma
     </div>
     <div class="contact-side">
     <figure class="wa-guy reveal d2">
-      <img src="assets/character/ennab-phone.png" alt="Enooba holding up a phone with a WhatsApp button on the screen" width="900" height="1047">
+      <img src="assets/character/ennab-phone-links.webp" alt="Enooba holding up a phone with Ennab's WhatsApp, Facebook, Instagram, TikTok and LinkedIn" width="1080" height="1350">
+      <nav class="lk-hots" id="lkHots" aria-label="Reach Ennab"></nav>
+      <!--
       <div class="wa-screen">
         <span class="wa-top">Ennab Productions<small>usually replies fast</small></span>
         <span class="wa-bubble">Hey Ennab 👋 I've got an idea…</span>
@@ -1604,6 +1608,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;position:relative;ma
           WhatsApp us</a>
         <span class="wa-note">One tap. No forms.</span>
       </div>
+      -->
     </figure>
     </div>
   </div>
@@ -2582,9 +2587,16 @@ function formData(form){
 function summary(o){ return Object.entries(o).map(([k,v]) => `${k}: ${[].concat(v).join(", ")}`).join("\n"); }
 // WhatsApp on the phone in the contact section: put the company number here, digits only with country code (e.g. 2010xxxxxxxx)
 const WA_NUMBER = "201006690092";
-{ const g = document.querySelector(".wa-guy"), sc = g && g.querySelector(".wa-screen");
-  if (sc) new ResizeObserver(() => g.style.setProperty("--u", sc.offsetWidth / 100 + "px")).observe(sc); }
-{ const b = $("waBtn"); if (b) b.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hi Ennab! I'd like to talk about a project.")}`; }
+// The buttons drawn on Enooba's phone: each gets a tap area over it. Paste a page link to switch one on; empty ones stay plain picture.
+{ const LINKS = [
+    ["WhatsApp",  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hi Ennab! I'd like to talk about a project.")}`, 35.6, 36.4],
+    ["Facebook",  "", 37.0, 40.4],
+    ["Instagram", "https://www.instagram.com/ennabagency/", 38.4, 44.1],
+    ["TikTok",    "", 39.4, 47.8],
+    ["LinkedIn",  "", 40.6, 51.3]
+  ];
+  const nav = $("lkHots");
+  if (nav) nav.innerHTML = LINKS.filter(l => l[1]).map(([name, href, x, y]) => `<a class="lk-hot" href="${href}" target="_blank" rel="noopener" aria-label="Ennab on ${name}" style="left:${x}%;top:${y}%"></a>`).join(""); }
 async function copyText(t){ try { await navigator.clipboard.writeText(t); return true; } catch(e){ return false; } }
 
 $("contactForm")?.addEventListener("submit", async e => {
