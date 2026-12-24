@@ -193,6 +193,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rank .tile::after{display:none}
 .rank .tile .ttl{font-size:clamp(18px,1.5vw,24px)}
 .rank .tile .cap{padding:12px}
+.rank .tile .rk-cap{left:8%;right:8%;padding:0 0 11%;text-align:center}
+.rank .tile .rk-cap .ttl{font-size:clamp(19px,1.6vw,26px);line-height:.95;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.rk-sub{display:block;margin-top:8px;font-size:clamp(9px,.72vw,11px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--lime)}
 @media (hover:hover){.rank .tile:hover{box-shadow:none}.rank .tile:hover .pic{box-shadow:0 30px 50px -20px rgba(0,0,0,.95),0 0 0 2px var(--lime)}}
 .rank .track{gap:18px}
 .row-head .feat{font-style:normal;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:var(--lime);color:var(--ink);padding:6px 12px 4px;border-radius:99px;box-shadow:3px 3px 0 var(--berry-2);align-self:center}
@@ -1960,7 +1963,9 @@ const tileVideo = (p, rank) => `<button class="tile" data-yt="${p.yt}" aria-labe
   + (rank ? `<span class="pic">` : "")
   + `<img loading="lazy" src="${rank && p.poster ? p.poster : `assets/thumbs/${p.yt}.jpg`}" alt=""${rank && p.poster ? ` style="object-position:center ${p.posterY ?? 30}%${p.posterLift ? `;transform:translateY(-${p.posterLift}%);-webkit-mask:linear-gradient(180deg,#000 ${100 - p.posterLift * 2}%,transparent);mask:linear-gradient(180deg,#000 ${100 - p.posterLift * 2}%,transparent)` : ""}"` : ""}>`
   + (rank ? `</span>` : `<img class="badge" src="assets/ennab-icon-3d.png" alt="">${p.views ? `<span class="vw">${p.views}</span>` : ""}`)
-  + `<span class="cap"><span class="ttl">${p.title}</span><span class="more"><i>${playSvg}</i><span>${p.views ? `<b>${p.views}</b> · ` : ""}${p.client}</span></span></span></button>`;
+  + (rank
+    ? `<span class="cap rk-cap"><span class="ttl">${p.title}</span><span class="rk-sub">${p.client.replace(/^Mr\. /,"")}</span></span></button>`
+    : `<span class="cap"><span class="ttl">${p.title}</span><span class="more"><i>${playSvg}</i><span>${p.views ? `<b>${p.views}</b> · ` : ""}${p.client}</span></span></span></button>`);
 const tileAi = (w, i) => `<button class="tile ai" data-ai="${i}" aria-label="${w.title}, made with AI"><img loading="lazy" src="${w.src}" alt="" style="object-position:center 30%"><img class="badge" src="assets/ennab-icon-3d.png" alt=""><span class="vw">AI</span><span class="cap"><span class="ttl">${w.title}</span><span class="more"><i>${playSvg}</i><span>${w.caption}</span></span></span></button>`;
 const vidSlide = p => ({img:`assets/thumbs/${p.yt}.jpg`, eyebrow:`${p.client}${p.views ? ` · ${p.views} views` : ""}`, title:p.title, desc:p.overview, cta:"Watch", open:() => openModal(p)});
 const aiSlide = (w,i) => ({img:w.src, pos:"center 30%", eyebrow:"Ennab AI Lab", title:w.title, desc:w.caption, ai:true, cta:"", open:() => {}});
