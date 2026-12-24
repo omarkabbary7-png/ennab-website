@@ -1841,7 +1841,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;position:relative;ma
       <dl class="facts">
         <dt>Client</dt><dd id="mClient2"></dd>
         <dt>Industry</dt><dd id="mInd"></dd>
-        <dt>Services</dt><dd>Concept · Script · Direction · Production · Post</dd>
+        <dt>Services</dt><dd id="mServ">Concept · Script · Direction · Production · Post</dd>
         <dt id="mResT">Results</dt><dd id="mResD"><div class="results" id="mResults"></div><p class="result-note" id="mNote"></p></dd>
         <dd class="links" id="mLinks"></dd>
       </dl>
@@ -1864,8 +1864,12 @@ const socialWorks = [
 ];
 // AI creations: add more objects here and the gallery shows thumbnails automatically.
 const aiWorks = [
-  // Bokra Holding: full details (story, credits) to come from the team.
-  {src:"assets/ai/bokra-holding.jpg", yt:"wiwMCvDoGR0", title:"Bokra Holding", caption:"An AI-made series, straight from our AI kitchen."},
+  {src:"assets/thumbs/wiwMCvDoGR0.jpg", yt:"wiwMCvDoGR0", title:"Bokra Holding", caption:"The company that runs procrastination. Made with AI for Mr. Mohamed Salah, 999K views.",
+   project:{yt:"wiwMCvDoGR0", title:"Bokra Holding", client:"Mr. Mohamed Salah", clientFull:"Mr. Mohamed Salah, Arabic Teacher", ind:"Education", ig:null,
+     services:"Concept · Script · Character Design · Animation · Post",
+     results:["999K views","50K likes","3 platforms"], note:"Almost a million views.",
+     overview:"Every student plans to study. Tomorrow. Mr. Mohamed Salah was launching Arabic revision tasks that open, then close for good. Miss the window and the task is gone. He needed students to feel that deadline before it hit.",
+     concept:"If procrastination works this well, someone must be running it. So we built the company behind it: Bokra Holding, \"Tomorrow\" in Arabic. A control room that sends the six-minute reel at 6:55. Pipes that collect every wasted minute. A chairman proud of all of it, until he goes home and finds his best customer is his own son."}},
   {src:"assets/ai/october-victory.webp", title:"6th of October", caption:"Our character, re-brewed in 3D for October Victory."},
   {src:"assets/ai/camera.webp", title:"Lights, camera, Ennab", caption:"A key visual for the crew behind every frame."},
   {src:"assets/ai/builder.webp", title:"Building the brand", caption:"The Ennab fruit, modelled and lit like a product shot."},
@@ -1970,7 +1974,7 @@ const tileVideo = (p, rank) => `<button class="tile" data-yt="${p.yt}" aria-labe
     : `<span class="cap"><span class="ttl">${p.title}</span><span class="more"><i>${playSvg}</i><span>${p.views ? `<b>${p.views}</b> · ` : ""}${p.client}</span></span></span></button>`);
 const tileAi = (w, i) => `<button class="tile ai" data-ai="${i}" aria-label="${w.title}, made with AI"><img loading="lazy" src="${w.src}" alt="" style="object-position:center 30%"><img class="badge" src="assets/ennab-icon-3d.png" alt=""><span class="vw">AI</span><span class="cap"><span class="ttl">${w.title}</span><span class="more"><i>${playSvg}</i><span>${w.caption}</span></span></span></button>`;
 const vidSlide = p => ({img:`assets/thumbs/${p.yt}.jpg`, eyebrow:`${p.client}${p.views ? ` · ${p.views} views` : ""}`, title:p.title, desc:p.overview, cta:"Watch", open:() => openModal(p)});
-const aiSlide = (w,i) => ({img:w.src, pos:"center 30%", eyebrow:"Ennab AI Lab", title:w.title, desc:w.caption, ai:true, cta:w.yt ? "Watch" : "", open:() => { if (w.yt) window.open(`https://youtu.be/${w.yt}`, "_blank", "noopener"); }});
+const aiSlide = (w,i) => ({img:w.src, pos:"center 30%", eyebrow:"Ennab AI Lab", title:w.title, desc:w.caption, ai:true, cta:w.yt ? "Watch" : "", open:() => { if (w.project) openModal(w.project); else if (w.yt) window.open(`https://youtu.be/${w.yt}`, "_blank", "noopener"); }});
 const ROWS = [
   {title:"Ennab Top 5", rank:true, items:TOP5.map((p,i) => tileVideo(p, i+1))},
   ...CATS.filter(c => c.key !== "all" && c.key !== "ai").map(c => ({title:c.label, reel:c.key === "films", wall:c.key === "ads", slides:projects.filter(p => p.cats.includes(c.key)).map(vidSlide)})),
@@ -2092,7 +2096,8 @@ function openModal(p){
   $("mVideo").innerHTML = EMBED_VIDEOS
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?autoplay=1&rel=0" title="${p.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
     : `<a class="video-out" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img src="assets/thumbs/${p.yt}.jpg" alt=""><span class="play">${playSvg}</span><span class="video-out-label">Watch on YouTube ↗</span></a>`;
-  $("mClient").textContent = p.client; $("mClient2").textContent = p.client;
+  $("mClient").textContent = p.client; $("mClient2").textContent = p.clientFull || p.client;
+  $("mServ").textContent = p.services || "Concept · Script · Direction · Production · Post";
   $("mTitle").textContent = p.title; $("mInd").textContent = p.ind;
   $("mOverview").textContent = p.overview; $("mConcept").textContent = p.concept;
   $("mResults").innerHTML = p.results.map(r=>`<span>${r}</span>`).join("");
