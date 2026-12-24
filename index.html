@@ -1914,7 +1914,9 @@ const projects = [
 ];
 
 // Ennab Top 5, in order. Add the celiac ad here once their videos are in projects.
-const TOP5 = ["Not Just Burkini","Beyond Your Imagination","A Million Stories","30 Days"].map(t => projects.find(p => p.title === t)).filter(Boolean);
+const TOP5 = ["Not Just Burkini","Beyond Your Imagination","A Million Stories"].map(t => projects.find(p => p.title === t)).filter(Boolean);
+// The big slider at the top of Work keeps 30 Days even though it left the Top 5.
+const HERO_PICKS = [...TOP5, projects.find(p => p.title === "30 Days")].filter(Boolean);
 const $ = id => document.getElementById(id);
 const modal = $("modal");
 // Work: featured billboard + swipeable rows
@@ -1924,7 +1926,7 @@ const chev = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Billboard: the four most-watched films, rotating
-const featured = TOP5.length > 1 ? TOP5 : projects.slice(0,4);
+const featured = HERO_PICKS.length > 1 ? HERO_PICKS : projects.slice(0,4);
 const bb = $("bb"), bbBody = $("bbBody"), bbDots = $("bbDots");
 $("bbImgs").innerHTML = featured.map((p,i) => `<img class="bb-img${i?"":" on"}" src="assets/thumbs/${p.yt}.jpg" alt="">`).join("");
 bbDots.innerHTML = featured.map(p => `<button aria-label="Show ${p.title}"><i></i></button>`).join("");
@@ -1936,7 +1938,7 @@ function showBB(i, instant){
   [...bbDots.children].forEach((d,k) => { d.classList.remove("on"); void d.offsetWidth; d.classList.toggle("on", k === bbIdx); });
   const fill = () => {
     $("bbTitle").textContent = p.title;
-    $("bbMeta").innerHTML = `<span class="bb-top">TOP<b>${bbIdx+1}</b></span>${p.views ? `<span class="hot">${p.views} views</span>` : ""}<span>${p.client}</span><span>${p.cats.map(catLabel).join(" · ")}</span>`;
+    $("bbMeta").innerHTML = `${TOP5.includes(p) ? `<span class="bb-top">TOP<b>${bbIdx+1}</b></span>` : ""}${p.views ? `<span class="hot">${p.views} views</span>` : ""}<span>${p.client}</span><span>${p.cats.map(catLabel).join(" · ")}</span>`;
     $("bbOv").textContent = p.overview;
     $("bbPlay").href = `https://youtu.be/${p.yt}`;
     bbBody.classList.remove("swap");
