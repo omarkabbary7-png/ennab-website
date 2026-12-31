@@ -211,7 +211,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rank .row-head h3{font-size:clamp(26px,2.8vw,38px)}
 .row-head{flex-wrap:wrap;row-gap:8px}.row-head .feat{flex:none;white-space:nowrap}
 @media (max-width:760px){.rank .row-head span{flex-basis:100%}}
-@media (min-width:900px){.rank .track{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible}.rank .tile{width:auto}.rank .row-nav{display:none}}
+@media (min-width:900px){.rank .track{display:flex;flex-wrap:wrap;justify-content:center;overflow:visible}.rank .tile{flex:none;width:calc((100% - 72px)/5 - .1px)}.rank .row-nav{display:none}}
 .work-cta .btn+.btn{margin-left:10px}
 .btn-ghost{background:transparent;color:var(--cream);border-color:rgba(247,240,230,.45)}
 .btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
@@ -1974,8 +1974,8 @@ const projects = [
 
 // Everything that opens in the project window, AI pieces included.
 const allProjects = [...projects, ...aiWorks.map(w => w.project).filter(Boolean)];
-// Ennab Top 10, in order. The first four also rotate in the big slider at the top of Work.
-const TOP10 = ["Not Just Burkini","Beyond Your Imagination","A Million Stories","30 Days","El Araby Gai Lehad Andak","El Gareema Tofeed","Khaleek Batal","Bokra Holding","Hadethini","West Apartments"].map(t => allProjects.find(p => p.title === t)).filter(Boolean);
+// Ennab Top list, in order (up to 10; the row title counts them itself). The first four also rotate in the big slider at the top of Work.
+const TOP10 = ["Not Just Burkini","Beyond Your Imagination","A Million Stories","30 Days","El Araby Gai Lehad Andak","El Gareema Tofeed","Khaleek Batal","Bokra Holding","Hadethini"].map(t => allProjects.find(p => p.title === t)).filter(Boolean);
 const HERO_PICKS = TOP10.slice(0,4);
 const $ = id => document.getElementById(id);
 const modal = $("modal");
@@ -2027,7 +2027,7 @@ const tileAi = (w, i) => `<button class="tile ai" data-ai="${i}" aria-label="${w
 const vidSlide = p => ({img:`assets/thumbs/${p.yt}.jpg`, eyebrow:`${p.client}${p.views ? ` · ${p.views} views` : ""}`, title:p.title, desc:p.overview, cta:"Watch", open:() => openModal(p)});
 const aiSlide = (w,i) => ({img:w.src, pos:"center 30%", eyebrow:"Ennab AI Lab", title:w.title, desc:w.caption, ai:true, cta:w.yt ? "Watch" : "", open:() => { if (w.project) openModal(w.project); else if (w.yt) window.open(`https://youtu.be/${w.yt}`, "_blank", "noopener"); }});
 const ROWS = [
-  {title:"Ennab Top 10", rank:true, items:TOP10.map((p,i) => tileVideo(p, i+1))},
+  {title:`Ennab Top ${TOP10.length}`, rank:true, items:TOP10.map((p,i) => tileVideo(p, i+1))},
   ...CATS.filter(c => c.key !== "all" && c.key !== "ai").map(c => ({title:c.label, reel:c.key === "films", wall:c.key === "ads", slides:projects.filter(p => p.cats.includes(c.key)).map(vidSlide)})),
   {title:"Made with AI", sub:"Brewed in our AI kitchen", slides:aiWorks.map(aiSlide)}
 ].filter(r => (r.items || r.slides).length > 1);
