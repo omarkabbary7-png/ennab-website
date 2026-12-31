@@ -1849,9 +1849,11 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;position:relative;ma
       </div>
       <dl class="facts">
         <dt>Client</dt><dd id="mClient2"></dd>
+        <dt id="mArtT">Artist</dt><dd id="mArt"></dd>
         <dt>Industry</dt><dd id="mInd"></dd>
         <dt>Services</dt><dd id="mServ">Concept · Script · Direction · Production · Post</dd>
         <dt id="mResT">Results</dt><dd id="mResD"><div class="results" id="mResults"></div><p class="result-note" id="mNote"></p></dd>
+        <dt id="mPlatT">Platforms</dt><dd id="mPlat"></dd>
         <dd class="links" id="mLinks"></dd>
       </dl>
     </div>
@@ -1874,11 +1876,26 @@ const socialWorks = [
 // AI creations: add more objects here and the gallery shows thumbnails automatically.
 const aiWorks = [
   {src:"assets/thumbs/wiwMCvDoGR0.jpg", yt:"wiwMCvDoGR0", title:"Bokra Holding", caption:"The company that runs procrastination. Made with AI for Mr. Mohamed Salah, 999K views.",
-   project:{yt:"wiwMCvDoGR0", title:"Bokra Holding", client:"Mr. Mohamed Salah", clientFull:"Mr. Mohamed Salah, Arabic Teacher", ind:"Education", ig:null,
+   project:{yt:"wiwMCvDoGR0", poster:"assets/thumbs/wiwMCvDoGR0-poster.jpg", posterY:0, views:"999K", title:"Bokra Holding", client:"Mr. Mohamed Salah", clientFull:"Mr. Mohamed Salah, Arabic Teacher", ind:"Education", ig:null,
      services:"Concept · Script · Character Design · Animation · Post",
      results:["999K views","50K likes","3 platforms"], note:"Almost a million views.",
      overview:"Every student plans to study. Tomorrow. Mr. Mohamed Salah was launching Arabic revision tasks that open, then close for good. Miss the window and the task is gone. He needed students to feel that deadline before it hit.",
      concept:"If procrastination works this well, someone must be running it. So we built the company behind it: Bokra Holding, \"Tomorrow\" in Arabic. A control room that sends the six-minute reel at 6:55. Pipes that collect every wasted minute. A chairman proud of all of it, until he goes home and finds his best customer is his own son."}},
+  {src:"assets/thumbs/nDBkiwA3uH8.jpg", yt:"nDBkiwA3uH8", title:"El Loksaweya Books", caption:"Four books became one cinematic universe. Made with AI for Dr. Joseph Adel, 170K+ views.",
+   project:{yt:"nDBkiwA3uH8", title:"El Loksaweya Books", client:"Dr. Joseph Adel", ind:"Education", ig:null, services:"Concept · Script · Direction · AI Production · Post", platforms:"Instagram · Facebook · YouTube",
+     results:["170K+ views", "10K+ likes"],
+     overview:"Four chemistry books, four iconic characters, and one chapter on chemical equilibrium. Dr. Joseph wanted students excited about getting their hands on the books. We decided to give them a taste of what happens when equilibrium goes wrong.",
+     concept:"Four friends sit down to study chemistry. One by one, they disappear into the worlds of their book covers. A chaotic laboratory, a ship battling the ocean, a spell gone wrong, and a superhero taking selfies through it all. Using AI filmmaking, we built four distinct cinematic worlds, maintained character consistency, and tied every transformation to a chemistry concept. Four books became one cinematic universe."}},
+  {src:"assets/thumbs/kaSPQfPZoX4.jpg", yt:"kaSPQfPZoX4", title:"El Khawater Books", caption:"All that drama over a few math books. Made with AI for Mr. Osama Saadallah, 30K+ views.",
+   project:{yt:"kaSPQfPZoX4", title:"El Khawater Books", client:"Mr. Osama Saadallah", ind:"Education", ig:null, services:"Concept · Script · Direction · AI Production · Post", platforms:"Facebook · Instagram · YouTube",
+     results:["30K+ views", "5K+ likes"],
+     overview:"Osama Saadallah was releasing a new collection of math books packed with content. In Egypt, there's one word for something this substantial. “Tee’el.” The funny thing is, everyone hears that word differently.",
+     concept:"One Friday morning, Uncle Ayman announces that something heavy is coming. The entire neighborhood takes it personally. One worries about her debts, another about his weight, and a student starts imagining his worst exam nightmares. Using AI filmmaking, we brought an entire Egyptian neighborhood to life, down to the familiar faces, subtle expressions, and perfectly timed reactions. All that drama over a few math books."}},
+  {src:"assets/thumbs/WxvhmJy-yqk.jpg", yt:"WxvhmJy-yqk", title:"Class Sheet", caption:"A trip to a planet that feels suspiciously Egyptian. Made with AI for Dr. Joseph Adel, 180K+ views.",
+   project:{yt:"WxvhmJy-yqk", title:"Class Sheet", client:"Dr. Joseph Adel", ind:"Education", ig:null, services:"Concept · Script · Direction · AI Production · Post", platforms:"YouTube · Facebook · Instagram",
+     results:["180K+ views", "20K+ likes"],
+     overview:"Dr. Joseph had gathered chemistry questions from every source imaginable for his new Class Sheet. We wanted students to understand just how far he would go to find them. So we took him off the planet.",
+     concept:"Dr. Joseph puts on his spacesuit, launches a rocket from his rooftop, and lands on a planet that feels suspiciously Egyptian. Alien passengers in a microbus, government employees having breakfast, and an entire bureaucracy dedicated to collecting questions. Using AI filmmaking, we built a sci-fi world with an unmistakably Egyptian sense of humor, telling the entire story with barely a word of dialogue."}},
   {src:"assets/ai/october-victory.webp", title:"6th of October", caption:"Our character, re-brewed in 3D for October Victory."},
   {src:"assets/ai/camera.webp", title:"Lights, camera, Ennab", caption:"A key visual for the crew behind every frame."},
   {src:"assets/ai/builder.webp", title:"Building the brand", caption:"The Ennab fruit, modelled and lit like a product shot."},
@@ -1928,13 +1945,38 @@ const projects = [
   {yt:"6-YuaIMvV2o", cats:["ads","films"], ig:"https://www.instagram.com/reel/DTfXrKVDPiY/", client:"Mr. Mohamed Abd-Elgawad", title:"An Organic Disaster", ind:"Education", views:"120K",
    results:["120K views","3K likes","1K comments"],
    overview:"Organic chemistry is where students give up, because it arrives as a wall of equations with no meaning attached. Mr. Abd-Elgawad teaches it as story, so the film had to work the same way.",
-   concept:"Meet Atiyat, the neighbourhood guru whose empire of fake remedies runs on one bottle of vinegar, until she sets her own husband's hair on fire with it. They fetch the one man who can read what's in the bottle. He breaks it down and the whole thing collapses under the chemistry. A chemistry lesson dressed as a village scandal."}
+   concept:"Meet Atiyat, the neighbourhood guru whose empire of fake remedies runs on one bottle of vinegar, until she sets her own husband's hair on fire with it. They fetch the one man who can read what's in the bottle. He breaks it down and the whole thing collapses under the chemistry. A chemistry lesson dressed as a village scandal."},
+  {yt:"zIXyAcUyKEc", wallImg:"assets/thumbs/zIXyAcUyKEc-poster.jpg", poster:"assets/thumbs/zIXyAcUyKEc-poster.jpg", posterY:0, cats:["ads"], ig:null, client:"Tasheed Developments", title:"West Apartments", ind:"Real Estate", views:"80K+", platforms:"Instagram · Facebook",
+   results:["80K+ views", "20K+ likes"],
+   overview:"Everyone wants to live close to everything and far from the noise. Tasheed had built a place that offered both. Our job was to show how that actually works within Alex West.",
+   concept:"We took people on a tour of West Apartments, starting with the city around it. From the sports club and golf courses to the view from your own balcony, we moved between aerial shots and a guided walkthrough, bringing the numbers to life with motion graphics. By the time we got to the payment plan, people already knew what they were buying into."},
+  {yt:"HRNH4rN4T1I", poster:"assets/thumbs/HRNH4rN4T1I-poster.jpg", posterY:0, wallX:20, cats:["ads"], ig:null, client:"Dr. Nasser Elbatal", title:"Khaleek Batal", ind:"Education", views:"1.5M", platforms:"Facebook · Instagram · YouTube",
+   results:["1.5M views", "20K+ likes"],
+   overview:"Everyone has an opinion about a high school student's future. His family, his neighbors, even the local shopkeeper. Dr. Nasser wanted to speak to the one person everyone seemed to forget to listen to. The student himself.",
+   concept:"We put the audience in the student's shoes, literally shooting from his point of view. Everyone looks straight into the camera, offering advice, making comparisons, and planning his future. Then we turn the camera around. The comedy fades, revealing the anxiety, self-doubt, and quiet determination nobody sees. We leave him with one message. Keep trying until the very last moment. That's what makes you a hero."},
+  {yt:"rGGRAlEUxfI", poster:"assets/thumbs/rGGRAlEUxfI-poster.jpg", posterY:0, cats:["ads"], ig:null, client:"Mr. Mohamed Salah", title:"El Araby Gai Lehad Andak", ind:"Education", views:"6M+", platforms:"Facebook · YouTube · Instagram",
+   results:["6M+ views", "100K+ likes"],
+   overview:"Mohamed Salah wanted students to know they could learn Arabic from home. But what would happen if the Arabic language itself actually showed up at their doorstep?",
+   concept:"We let a student’s imagination run wild with a single sentence. “Arabic is coming to you.” Suddenly, he’s being dragged through a grammar lesson, inheriting a house that turns out to be a line of poetry, and getting kidnapped by a gang of literary legends. We turned the double meanings hidden in the curriculum into a series of cinematic nightmares, only to bring him back to the comfort of his couch, one click away from Mohamed Salah’s lessons."},
+  {yt:"z7qVWhQxJ18", poster:"assets/thumbs/z7qVWhQxJ18-poster.jpg", posterY:0, cats:["ads"], ig:null, client:"Dr. Nasser Elbatal", title:"El Gareema Tofeed", ind:"Education", views:"2M+", platforms:"Facebook · Instagram · YouTube",
+   results:["2M+ views", "10K+ likes"],
+   overview:"Dr. Nasser was introducing a chemistry kit that would let students experience the experiments themselves. We needed to make them curious enough to try one. A little blood seemed like a good place to start.",
+   concept:"We staged a murder mystery. People go missing, neighbors report suspicious deliveries, and every clue points to a chemist with a bloodstained coat. By the time a reporter confronts him live, everyone is convinced he’s guilty. That's when the suspect starts teaching chemistry. The blood turns out to be a chemical reaction, and the very experiment that solves the mystery is waiting inside Dr. Nasser’s kit."},
+  {yt:"6fQ8likUU04", cats:["films"], ig:null, client:"Mr. Mohamed Salah", title:"Katalog El Rizq", ind:"Education", views:"1.5M+", platforms:"Instagram · Facebook · YouTube",
+   results:["1.5M+ views", "50K+ likes"],
+   overview:"For students finishing high school, the fear of what comes next can outweigh the pressure of the exams themselves. Mohamed Salah wanted to leave the class of 2024 with a lesson they could carry long after graduation.",
+   concept:"We followed a student wrestling with a question that keeps so many of us awake. What if all this effort gets me nowhere? Through his journey, Mohamed Salah reflects on faith, uncertainty, and the different ways blessings find us. We closed with a familiar piece of advice from every Egyptian exam hall, giving it a whole new meaning in life. Keep your eyes on your own paper."},
+  {yt:"c8s0nRExxUs", poster:"assets/thumbs/c8s0nRExxUs-poster.jpg", posterY:0, cats:["nasheeds"], ig:null, audio:"assets/songs/haddithini.wav", cover:"assets/songs/haddithini.jpg", ar:"حدثيني", client:"Al-Dahmah", clientFull:"Al-Dahmah for Hajj & Umrah", artist:"Fares Hamida", title:"Hadethini", ind:"Hajj & Umrah Services", views:"400K+", services:"Concept · Direction · Production · Post", platforms:"Facebook · YouTube",
+   results:["400K+ views", "10K+ likes"],
+   overview:"Fares Hamida’s nasheed explores one of the most intimate conversations a person can have. The one with their own soul. Our challenge was to give that invisible conversation a visual form while preserving its spiritual depth.",
+   concept:"Two chairs. One empty room. Two versions of the same man. We placed Fares face to face with himself, one dressed in white, the other in black. Through subtle expressions, intimate close-ups, and moments of silence, we brought his inner struggle to life. As the darker version gradually disappears, the conversation turns into a prayer for redemption."}
 ];
 
-// Ennab Top 5, in order. Add the celiac ad here once their videos are in projects.
-const TOP5 = ["Not Just Burkini","Beyond Your Imagination","A Million Stories"].map(t => projects.find(p => p.title === t)).filter(Boolean);
-// The big slider at the top of Work keeps 30 Days even though it left the Top 5.
-const HERO_PICKS = [...TOP5, projects.find(p => p.title === "30 Days")].filter(Boolean);
+// Everything that opens in the project window, AI pieces included.
+const allProjects = [...projects, ...aiWorks.map(w => w.project).filter(Boolean)];
+// Ennab Top 10, in order. The first four also rotate in the big slider at the top of Work.
+const TOP10 = ["Not Just Burkini","Beyond Your Imagination","A Million Stories","30 Days","El Araby Gai Lehad Andak","El Gareema Tofeed","Khaleek Batal","Bokra Holding","Hadethini","West Apartments"].map(t => allProjects.find(p => p.title === t)).filter(Boolean);
+const HERO_PICKS = TOP10.slice(0,4);
 const $ = id => document.getElementById(id);
 const modal = $("modal");
 // Work: featured billboard + swipeable rows
@@ -1956,7 +1998,7 @@ function showBB(i, instant){
   [...bbDots.children].forEach((d,k) => { d.classList.remove("on"); void d.offsetWidth; d.classList.toggle("on", k === bbIdx); });
   const fill = () => {
     $("bbTitle").textContent = p.title;
-    $("bbMeta").innerHTML = `${TOP5.includes(p) ? `<span class="bb-top">TOP<b>${bbIdx+1}</b></span>` : ""}${p.views ? `<span class="hot">${p.views} views</span>` : ""}<span>${p.client}</span><span>${p.cats.map(catLabel).join(" · ")}</span>`;
+    $("bbMeta").innerHTML = `${TOP10.includes(p) ? `<span class="bb-top">TOP<b>${TOP10.indexOf(p)+1}</b></span>` : ""}${p.views ? `<span class="hot">${p.views} views</span>` : ""}<span>${p.client}</span><span>${p.cats.map(catLabel).join(" · ")}</span>`;
     $("bbOv").textContent = p.overview;
     $("bbPlay").href = `https://youtu.be/${p.yt}`;
     bbBody.classList.remove("swap");
@@ -1985,13 +2027,13 @@ const tileAi = (w, i) => `<button class="tile ai" data-ai="${i}" aria-label="${w
 const vidSlide = p => ({img:`assets/thumbs/${p.yt}.jpg`, eyebrow:`${p.client}${p.views ? ` · ${p.views} views` : ""}`, title:p.title, desc:p.overview, cta:"Watch", open:() => openModal(p)});
 const aiSlide = (w,i) => ({img:w.src, pos:"center 30%", eyebrow:"Ennab AI Lab", title:w.title, desc:w.caption, ai:true, cta:w.yt ? "Watch" : "", open:() => { if (w.project) openModal(w.project); else if (w.yt) window.open(`https://youtu.be/${w.yt}`, "_blank", "noopener"); }});
 const ROWS = [
-  {title:"Ennab Top 5", rank:true, items:TOP5.map((p,i) => tileVideo(p, i+1))},
+  {title:"Ennab Top 10", rank:true, items:TOP10.map((p,i) => tileVideo(p, i+1))},
   ...CATS.filter(c => c.key !== "all" && c.key !== "ai").map(c => ({title:c.label, reel:c.key === "films", wall:c.key === "ads", slides:projects.filter(p => p.cats.includes(c.key)).map(vidSlide)})),
   {title:"Made with AI", sub:"Brewed in our AI kitchen", slides:aiWorks.map(aiSlide)}
 ].filter(r => (r.items || r.slides).length > 1);
 const arrow = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d<0?"M19 12H5M11 6l-6 6 6 6":"M5 12h14M13 6l6 6-6 6"}"/></svg>`;
 const shortClient = c => c.replace(/^Mr\. /,"");
-const posterFrame = (p, clone) => `<button class="pf" type="button" data-yt="${p.yt}" ${clone?'tabindex="-1" aria-hidden="true"':`aria-label="Watch ${p.title}, ${p.client}"`}><span class="pf-art"><img src="assets/thumbs/${p.yt}.jpg" alt="" loading="lazy"${p.wallX != null ? ` style="object-position:${p.wallX}% center"` : ""}><span class="pf-top">Ennab × ${shortClient(p.client)}</span><span class="pf-watch">${playSvg}Watch</span><span class="pf-cap"><span class="pf-title">${p.title}</span><span class="pf-sub">${p.views} views</span></span></span><i class="sc"></i><i class="sc"></i><i class="sc"></i><i class="sc"></i></button>`;
+const posterFrame = (p, clone) => `<button class="pf" type="button" data-yt="${p.yt}" ${clone?'tabindex="-1" aria-hidden="true"':`aria-label="Watch ${p.title}, ${p.client}"`}><span class="pf-art"><img src="${p.wallImg || `assets/thumbs/${p.yt}.jpg`}" alt="" loading="lazy"${p.wallX != null ? ` style="object-position:${p.wallX}% center"` : ""}><span class="pf-top">Ennab × ${shortClient(p.client)}</span><span class="pf-watch">${playSvg}Watch</span><span class="pf-cap"><span class="pf-title">${p.title}</span><span class="pf-sub">${p.views ? `${p.views} views` : p.ind}</span></span></span><i class="sc"></i><i class="sc"></i><i class="sc"></i><i class="sc"></i></button>`;
 const stripFrame = (p, clone) => `<button class="ls-frame" type="button" data-yt="${p.yt}" ${clone?'tabindex="-1" aria-hidden="true"':`aria-label="Watch ${p.title}, ${p.client}"`}><img src="assets/thumbs/${p.yt}.jpg" alt="" loading="lazy"><span class="ls-watch">${playSvg}Watch</span><span class="ls-cap"><span class="ls-eb">${p.client} · ${p.views} views</span><span class="ls-title">${p.title}</span><span class="ls-desc">${p.overview}</span></span></button>`;
 $("rows").innerHTML = ROWS.map((r,ri) => r.wall
   ? `<div class="row reveal wall-row" data-row="${ri}"><div class="row-head"><h3>${r.title}</h3><span class="reel-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg><span>Drag the wall</span></span></div><div class="wall" aria-label="${r.title}, posters on a moving wall"><div class="wl-track"></div></div></div>`
@@ -2012,7 +2054,7 @@ document.querySelectorAll("#rows .rank").forEach(row => {
   const sync = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
   prev.addEventListener("click", () => page(-1)); next.addEventListener("click", () => page(1));
   track.addEventListener("scroll", sync, {passive:true}); new ResizeObserver(sync).observe(track); sync();
-  track.addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) openModal(projects.find(p => p.yt === t.dataset.yt)); });
+  track.addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) openModal(allProjects.find(p => p.yt === t.dataset.yt)); });
 });
 // Drifting rows (film reel + poster wall): auto-drift, pause under the mouse, drag/swipe/trackpad to scrub with a little inertia
 const drifter = ({box, track, items, frame, sel, gap, auto, sprockets}) => {
@@ -2107,6 +2149,7 @@ function openModal(p){
     : `<a class="video-out" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img src="assets/thumbs/${p.yt}.jpg" alt=""><span class="play">${playSvg}</span><span class="video-out-label">Watch on YouTube ↗</span></a>`;
   $("mClient").textContent = p.client; $("mClient2").textContent = p.clientFull || p.client;
   $("mServ").textContent = p.services || "Concept · Script · Direction · Production · Post";
+  [["mArt",p.artist],["mPlat",p.platforms]].forEach(([id,v]) => { $(id).textContent = v || ""; $(id).style.display = $(id+"T").style.display = v ? "" : "none"; });
   $("mTitle").textContent = p.title; $("mInd").textContent = p.ind;
   $("mOverview").textContent = p.overview; $("mConcept").textContent = p.concept;
   $("mResults").innerHTML = p.results.map(r=>`<span>${r}</span>`).join("");
@@ -2131,10 +2174,9 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.clas
 {
   const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const NASHEEDS = [
-    {title:"Tufna Bil-Bayt", ar:"طفنا بالبيت", client:"Tropic Travel", ind:"Nasheed", audio:"assets/songs/toufna.wav", cover:"assets/songs/toufna.jpg"},
-    {title:"Haddithini", ar:"حدثيني", ind:"Nasheed", audio:"assets/songs/haddithini.wav", cover:"assets/songs/haddithini.jpg"}
+    {title:"Tufna Bil-Bayt", ar:"طفنا بالبيت", client:"Tropic Travel", ind:"Nasheed", audio:"assets/songs/toufna.wav", cover:"assets/songs/toufna.jpg"}
   ];
-  const SONGS = [...projects.filter(p => p.cats.includes("songs")), ...NASHEEDS];
+  const SONGS = [...projects.filter(p => p.cats.includes("songs")), ...NASHEEDS, ...projects.filter(p => p.cats.includes("nasheeds"))];
   const coverOf = p => p.cover || `assets/thumbs/${p.yt}.jpg`;
   const subOf = p => [p.client || p.ind, p.views ? `${p.views} views` : ""].filter(Boolean).join(" · ");
   const sec = $("songs");
